@@ -136,7 +136,7 @@ Run the setup above first. `npm run seed` creates:
 
 ## Put it on Sepolia + GitHub Pages (how the live app was set up)
 
-Every push to `main` builds the app and publishes it to GitHub Pages (`.github/workflows/pages.yml`). Turn it on once under the repo's Settings → Pages → Source: **GitHub Actions**.
+Every push to `main` builds the app and publishes it to the `gh-pages` branch, which GitHub Pages serves (`.github/workflows/pages.yml`). If Pages is ever off, set Settings → Pages → Source to "Deploy from a branch", branch `gh-pages`.
 
 The contract is deployed from the browser, so no private key is ever pasted into a terminal:
 
