@@ -1,0 +1,26 @@
+{
+  "name": "pillgrim",
+  "version": "1.0.0",
+  "description": "PillGrim: anti-counterfeit medicine tracking with one-time Merkle-committed seals",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "chain": "hardhat node --hostname 0.0.0.0",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "seed": "hardhat run scripts/seed-demo.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "app": "npm --prefix frontend run dev",
+    "export-artifact": "hardhat run scripts/export-artifact.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/contracts": "^5.6.1",
+    "@openzeppelin/merkle-tree": "^1.0.8",
+    "chai": "^4.5.0",
+    "ethers": "^6.17.0",
+    "hardhat": "^2.30.0",
+    "solc": "0.8.24"
+  }
+}

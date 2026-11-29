@@ -1,0 +1,11 @@
+node_modules/
+artifacts/
+cache/
+typechain-types/
+coverage/
+frontend/node_modules/
+frontend/dist/
+.env
+# written by local deploy/seed scripts
+frontend/public/config.json
+frontend/public/demo/
