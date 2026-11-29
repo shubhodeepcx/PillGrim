@@ -105,10 +105,14 @@ export default function Setup() {
     }
   }
 
+  // Public RPCs sometimes drop a request; never hang forever on one step.
+  const withTimeout = (promise, ms = 120000) =>
+    Promise.race([promise, new Promise((_, rej) => setTimeout(() => rej(new Error("The network did not answer in time. Reload the page")), ms))]);
+
   async function step(label, fn) {
     add(`${label}…`);
-    const tx = await fn();
-    const rcpt = await tx.wait();
+    const tx = await withTimeout(fn());
+    const rcpt = await withTimeout(tx.wait());
     setLog((l) => [...l.slice(0, -1), { line: `✔ ${label}`, hash: tx.hash }]);
     return rcpt;
   }
